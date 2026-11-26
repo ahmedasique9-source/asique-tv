@@ -1,0 +1,71 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Asique Goal Zone Live</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <header>
+        <h2>⚽ ASIQUE GOAL ZONE</h2>
+        <nav>
+            <a href="#home">Home</a>
+            <a href="#live-tv">Live TV</a>
+            <a href="#football">Football</a>
+            <a href="#cricket">Cricket</a>
+        </nav>
+    </header>
+
+    <main id="home">
+
+        <section class="hero">
+            <h1>Welcome to Asique Goal Zone Live</h1>
+            <p>Your destination for sports and live TV.</p>
+            <a class="watch-btn" href="#live-tv">Explore Channels</a>
+        </section>
+
+        <section id="live-tv">
+            <h2>📺 Live TV Channels</h2>
+
+            <input type="search" id="search"
+                   placeholder="Search channels...">
+
+            <div class="filter-row">
+                <select id="category-filter">
+                    <option value="">All Categories</option>
+                </select>
+
+                <select id="country-filter">
+                    <option value="">All Countries</option>
+                </select>
+            </div>
+
+            <div id="channels" class="channel-grid">
+                <p>Loading channel directory...</p>
+            </div>
+
+            <div id="pagination"></div>
+        </section>
+
+        <section id="football">
+            <h2>⚽ Football</h2>
+            <p>Upcoming football matches will appear here.</p>
+        </section>
+
+        <section id="cricket">
+            <h2>🏏 Cricket</h2>
+            <p>Upcoming cricket matches will appear here.</p>
+        </section>
+
+    </main>
+
+    <footer>
+        <p>© 2026 Asique Goal Zone Live</p>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>

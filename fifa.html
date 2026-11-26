@@ -1,0 +1,484 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>FIFA+ Channels — Asique Goal Zone Live</title>
+  <script src="https://cdn.jsdelivr.net/npm/hls.js@latest"></script>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+      background: #070d19;
+      color: #f1f5f9;
+      padding: 20px;
+    }
+    .container { max-width: 1200px; margin: 0 auto; }
+    header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 20px;
+      padding-bottom: 14px;
+      border-bottom: 1px solid #1e293b;
+    }
+    header h1 { font-size: 1.5rem; color: #5eead4; }
+    .nav-links { display: flex; flex-wrap: wrap; gap: 8px; }
+    .nav-links a {
+      color: #042f2e;
+      background: #14b8a6;
+      text-decoration: none;
+      padding: 8px 14px;
+      border-radius: 6px;
+      font-weight: 700;
+      font-size: 0.9rem;
+    }
+    .nav-links a.secondary-link {
+      background: #1e293b;
+      color: #5eead4;
+      border: 1px solid #14b8a6;
+    }
+    .notice {
+      background: #0f172a;
+      border: 1px solid #1e293b;
+      border-left: 4px solid #14b8a6;
+      padding: 12px 14px;
+      border-radius: 8px;
+      margin-bottom: 18px;
+      font-size: 0.9rem;
+      color: #cbd5e1;
+      line-height: 1.5;
+    }
+    .player-box {
+      background: #0f172a;
+      border: 1px solid #1e293b;
+      border-radius: 10px;
+      padding: 16px;
+      margin-bottom: 20px;
+    }
+    .player-top {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+    .player-top h2 { font-size: 1.2rem; }
+    .player-meta { font-size: 0.85rem; color: #94a3b8; margin-top: 2px; }
+    .btn-group { display: flex; flex-wrap: wrap; gap: 8px; }
+    button {
+      border: none;
+      border-radius: 6px;
+      padding: 8px 14px;
+      font-weight: 700;
+      cursor: pointer;
+      font-size: 0.9rem;
+    }
+    .btn-primary { background: #14b8a6; color: #042f2e; }
+    .btn-secondary { background: #334155; color: #f8fafc; }
+    .btn-outline { background: transparent; border: 1px solid #14b8a6; color: #5eead4; }
+    button:disabled { opacity: 0.5; cursor: not-allowed; }
+    .url-row { margin-bottom: 12px; }
+    .url-row label { display: block; font-size: 0.8rem; color: #94a3b8; margin-bottom: 4px; }
+    .url-row input {
+      width: 100%;
+      padding: 8px 10px;
+      border-radius: 6px;
+      border: 1px solid #334155;
+      background: #020617;
+      color: #e2e8f0;
+    }
+    video {
+      width: 100%;
+      max-height: 480px;
+      background: #000;
+      border-radius: 8px;
+      display: block;
+    }
+    .status-bar {
+      margin-top: 10px;
+      padding: 10px 12px;
+      border-radius: 6px;
+      background: #1e293b;
+      font-size: 0.9rem;
+      color: #e2e8f0;
+    }
+    .controls {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+      margin-bottom: 16px;
+    }
+    .controls input[type="text"] {
+      flex: 1;
+      min-width: 220px;
+      padding: 9px 12px;
+      border-radius: 6px;
+      border: 1px solid #334155;
+      background: #0f172a;
+      color: #f8fafc;
+    }
+    .controls label {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.9rem;
+      color: #cbd5e1;
+      cursor: pointer;
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(210px, 1fr));
+      gap: 14px;
+    }
+    .card {
+      background: #0f172a;
+      border: 1px solid #1e293b;
+      border-radius: 10px;
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      gap: 8px;
+      cursor: pointer;
+      transition: border-color 0.15s;
+    }
+    .card:hover { border-color: #14b8a6; }
+    .card img {
+      width: 72px;
+      height: 50px;
+      object-fit: contain;
+      background: #1e293b;
+      border-radius: 6px;
+      padding: 4px;
+    }
+    .card h3 { font-size: 0.95rem; line-height: 1.3; }
+    .card p { font-size: 0.8rem; color: #94a3b8; }
+    .badge {
+      font-size: 0.75rem;
+      font-weight: 700;
+      padding: 3px 8px;
+      border-radius: 999px;
+    }
+    .badge-unchecked { background: #334155; color: #cbd5e1; }
+    .badge-checking { background: #1d4ed8; color: #dbeafe; }
+    .badge-ok { background: #065f46; color: #6ee7b7; }
+    .badge-fail { background: #7f1d1d; color: #fca5a5; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div>
+        <h1>Asique Goal Zone Live — FIFA+ Directory</h1>
+      </div>
+      <div class="nav-links">
+        <a href="espn.html" class="secondary-link">ESPN Page</a>
+        <a href="beinsports.html" class="secondary-link">beIN Sports Page</a>
+        <a href="tnt.html" class="secondary-link">TNT Page</a>
+        <a href="canalplus.html" class="secondary-link">Canal+ Sport Page</a>
+        <a href="dazn.html" class="secondary-link">DAZN Page</a>
+        <a href="eurosport.html" class="secondary-link">Eurosport Page</a>
+        <a href="index.html">Back to Main Site</a>
+      </div>
+    </header>
+
+    <div class="notice">
+      <strong>Availability Note:</strong> FIFA+ FAST channels in the playlist may vary by region or CDN access rules (HTTP 403 / CORS). Use <strong>Check Stream Status</strong> below to see which FIFA+ entries respond in your browser.
+    </div>
+
+    <section class="player-box">
+      <div class="player-top">
+        <div>
+          <h2 id="now-title">Select a FIFA+ channel below</h2>
+          <div id="now-meta" class="player-meta">No channel selected</div>
+        </div>
+        <div class="btn-group">
+          <button id="play-btn" class="btn-primary" type="button">Play</button>
+          <button id="stop-btn" class="btn-secondary" type="button">Stop</button>
+          <button id="test-btn" class="btn-outline" type="button">Test Sample HLS</button>
+        </div>
+      </div>
+
+      <div class="url-row">
+        <label for="stream-url">Stream URL</label>
+        <input id="stream-url" type="text" placeholder="Click a channel card to load its stream URL" />
+      </div>
+
+      <video id="video" controls playsinline></video>
+      <div id="status" class="status-bar">Loading FIFA+ channels from playlist...</div>
+    </section>
+
+    <div class="controls">
+      <input id="filter-input" type="text" placeholder="Filter FIFA+ channels (e.g. FIFA+, United States, UK, Spanish)..." />
+      <button id="check-all-btn" class="btn-primary" type="button">Check Stream Status</button>
+      <label>
+        <input id="reachable-only" type="checkbox" />
+        Show reachable only
+      </label>
+    </div>
+
+    <div id="summary" style="margin-bottom: 12px; font-size: 0.9rem; color: #94a3b8;"></div>
+    <div id="grid" class="grid"></div>
+  </div>
+
+  <script>
+    const PLAYLIST_URL = "https://iptv-org.github.io/iptv/index.m3u";
+    const SAMPLE_HLS =
+      "https://devstreaming-cdn.apple.com/videos/streaming/examples/img_bipbop_adv_example_fmp4/master.m3u8";
+
+    let fifaChannels = [];
+    let hls = null;
+
+    const el = {
+      title: document.getElementById("now-title"),
+      meta: document.getElementById("now-meta"),
+      url: document.getElementById("stream-url"),
+      video: document.getElementById("video"),
+      status: document.getElementById("status"),
+      filter: document.getElementById("filter-input"),
+      reachableOnly: document.getElementById("reachable-only"),
+      checkAllBtn: document.getElementById("check-all-btn"),
+      summary: document.getElementById("summary"),
+      grid: document.getElementById("grid")
+    };
+
+    function setStatus(msg) {
+      el.status.textContent = msg;
+    }
+
+    function getAttr(line, attr) {
+      const m = line.match(new RegExp(`${attr}\\s*=\\s*"([^"]*)"`, "i"));
+      return m ? m[1].trim() : "";
+    }
+
+    function parseFifaChannels(m3u) {
+      const lines = m3u.split(/\r?\n/);
+      const list = [];
+      let extinf = null;
+
+      for (const raw of lines) {
+        const line = raw.trim();
+        if (!line) continue;
+        if (line.startsWith("#EXTINF")) {
+          extinf = line;
+          continue;
+        }
+        if (line.startsWith("#")) continue;
+
+        if (extinf && /^https?:\/\/\S+/i.test(line)) {
+          const comma = extinf.lastIndexOf(",");
+          const name = comma >= 0 ? extinf.slice(comma + 1).trim() : "";
+          if (/\bfifa/i.test(name)) {
+            list.push({
+              id: list.length,
+              name,
+              logo: getAttr(extinf, "tvg-logo"),
+              category: getAttr(extinf, "group-title") || "Sports",
+              country: getAttr(extinf, "tvg-country") || "Unknown",
+              url: line,
+              checkState: "unchecked",
+              checkDetail: "Not checked yet"
+            });
+          }
+          extinf = null;
+        }
+      }
+      return list;
+    }
+
+    function fallbackLogo(name) {
+      const text = (name || "FIFA").slice(0, 5).toUpperCase();
+      const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="80" height="50"><rect width="80" height="50" fill="#1e293b"/><text x="40" y="30" font-family="Arial" font-size="14" font-weight="bold" fill="#5eead4" text-anchor="middle">${text}</text></svg>`;
+      return `data:image/svg+xml;charset=UTF-8,${encodeURIComponent(svg)}`;
+    }
+
+    function destroyHls() {
+      if (hls) {
+        hls.destroy();
+        hls = null;
+      }
+    }
+
+    function stopPlayback(msg = "Playback stopped.") {
+      destroyHls();
+      el.video.pause();
+      el.video.removeAttribute("src");
+      el.video.load();
+      setStatus(msg);
+    }
+
+    function playUrl(url) {
+      if (!/^https?:\/\//i.test(url)) {
+        setStatus("Enter or select a valid HTTP/HTTPS stream URL.");
+        return;
+      }
+      destroyHls();
+      setStatus("Connecting to stream...");
+
+      if (/\.mp4(\?|#|$)/i.test(url)) {
+        el.video.src = url;
+        el.video.play().then(() => setStatus("Playing MP4 stream.")).catch(() => {
+          setStatus("Browser could not play this MP4 stream.");
+        });
+        return;
+      }
+
+      if (window.Hls && Hls.isSupported()) {
+        hls = new Hls();
+        hls.on(Hls.Events.MANIFEST_PARSED, () => {
+          el.video.play()
+            .then(() => setStatus("Playing HLS stream."))
+            .catch(() => setStatus("Stream loaded; press Play on the video controls."));
+        });
+        hls.on(Hls.Events.ERROR, (_e, data) => {
+          if (!data.fatal) return;
+          if (data.type === Hls.ErrorTypes.NETWORK_ERROR) {
+            setStatus(`Network/CORS error (${data.details}): Stream is offline, geo-blocked, or blocks browser playback.`);
+          } else if (data.type === Hls.ErrorTypes.MEDIA_ERROR) {
+            setStatus(`Media error (${data.details}): Stream format/codec could not be decoded.`);
+          } else {
+            setStatus(`Playback failed (${data.details}).`);
+          }
+          destroyHls();
+        });
+        hls.loadSource(url);
+        hls.attachMedia(el.video);
+      } else if (el.video.canPlayType("application/vnd.apple.mpegurl")) {
+        el.video.src = url;
+        el.video.play().catch(() => setStatus("Could not play native HLS stream."));
+      } else {
+        setStatus("HLS playback is not supported in this browser.");
+      }
+    }
+
+    function selectChannel(ch) {
+      el.title.textContent = ch.name;
+      el.meta.textContent = `${ch.category} • ${ch.country} • ${ch.checkDetail}`;
+      el.url.value = ch.url;
+      playUrl(ch.url);
+    }
+
+    function render() {
+      const q = el.filter.value.trim().toLowerCase();
+      const onlyOk = el.reachableOnly.checked;
+
+      const visible = fifaChannels.filter((ch) => {
+        const matchText = !q || ch.name.toLowerCase().includes(q) || ch.country.toLowerCase().includes(q);
+        const matchOk = !onlyOk || ch.checkState === "ok";
+        return matchText && matchOk;
+      });
+
+      const okCount = fifaChannels.filter((c) => c.checkState === "ok").length;
+      const failCount = fifaChannels.filter((c) => c.checkState === "fail").length;
+      el.summary.textContent = `Found ${fifaChannels.length} FIFA+ entries | Showing ${visible.length} | Reachable: ${okCount} | Blocked/Offline: ${failCount}`;
+
+      el.grid.innerHTML = "";
+      if (visible.length === 0) {
+        el.grid.innerHTML = "<p>No matching FIFA+ channels found.</p>";
+        return;
+      }
+
+      const frag = document.createDocumentFragment();
+      visible.forEach((ch) => {
+        const card = document.createElement("div");
+        card.className = "card";
+
+        const img = document.createElement("img");
+        const fb = fallbackLogo(ch.name);
+        img.src = ch.logo || fb;
+        img.alt = ch.name;
+        img.onerror = () => { img.src = fb; };
+
+        const h3 = document.createElement("h3");
+        h3.textContent = ch.name;
+
+        const p = document.createElement("p");
+        p.textContent = `${ch.category} • ${ch.country}`;
+
+        const badge = document.createElement("span");
+        badge.className = `badge badge-${ch.checkState}`;
+        badge.textContent = ch.checkDetail;
+
+        card.append(img, h3, p, badge);
+        card.addEventListener("click", () => selectChannel(ch));
+        frag.appendChild(card);
+      });
+      el.grid.appendChild(frag);
+    }
+
+    async function checkSingleChannel(ch) {
+      ch.checkState = "checking";
+      ch.checkDetail = "Checking...";
+      const controller = new AbortController();
+      const timer = setTimeout(() => controller.abort(), 6000);
+      try {
+        const res = await fetch(ch.url, { signal: controller.signal });
+        clearTimeout(timer);
+        if (!res.ok) {
+          ch.checkState = "fail";
+          ch.checkDetail = `HTTP ${res.status}`;
+          return;
+        }
+        const text = await res.text();
+        if (text.includes("#EXTM3U")) {
+          ch.checkState = "ok";
+          ch.checkDetail = "HLS Manifest Reachable";
+        } else {
+          ch.checkState = "fail";
+          ch.checkDetail = "Not an M3U8 playlist";
+        }
+      } catch (_err) {
+        clearTimeout(timer);
+        ch.checkState = "fail";
+        ch.checkDetail = "Blocked / Offline";
+      }
+    }
+
+    async function checkAllChannels() {
+      el.checkAllBtn.disabled = true;
+      setStatus("Checking FIFA+ stream URLs from your browser...");
+      const batchSize = 5;
+      for (let i = 0; i < fifaChannels.length; i += batchSize) {
+        const batch = fifaChannels.slice(i, i + batchSize);
+        await Promise.all(batch.map((ch) => checkSingleChannel(ch)));
+        render();
+      }
+      el.checkAllBtn.disabled = false;
+      setStatus("Stream check complete. Any 'HLS Manifest Reachable' channels can be tested in the player.");
+    }
+
+    async function init() {
+      try {
+        const res = await fetch(PLAYLIST_URL);
+        if (!res.ok) throw new Error(`HTTP ${res.status}`);
+        const text = await res.text();
+        fifaChannels = parseFifaChannels(text);
+        setStatus(`Loaded ${fifaChannels.length} FIFA+ entries. Click "Check Stream Status" or pick a channel.`);
+        render();
+      } catch (err) {
+        setStatus(`Failed to load playlist: ${err.message}`);
+      }
+    }
+
+    document.getElementById("play-btn").addEventListener("click", () => playUrl(el.url.value.trim()));
+    document.getElementById("stop-btn").addEventListener("click", () => stopPlayback());
+    document.getElementById("test-btn").addEventListener("click", () => {
+      el.title.textContent = "Sample HLS Test Stream";
+      el.meta.textContent = "Authorised Browser Test";
+      el.url.value = SAMPLE_HLS;
+      playUrl(SAMPLE_HLS);
+    });
+    el.filter.addEventListener("input", render);
+    el.reachableOnly.addEventListener("change", render);
+    el.checkAllBtn.addEventListener("click", checkAllChannels);
+
+    init();
+  </script>
+</body>
+</html>
