@@ -1,0 +1,352 @@
+
+/* ==========================================
+   ASIQUE GOAL ZONE LIVE
+   Complete Website Design
+========================================== */
+
+:root {
+  --bg: #0b1120;
+  --surface: #111c2e;
+  --card: #172438;
+  --border: #30435e;
+  --accent: #19d3a2;
+  --text: #ffffff;
+  --muted: #aab8cc;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  padding: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-family: Arial, Helvetica, sans-serif;
+  line-height: 1.5;
+}
+
+a {
+  color: var(--accent);
+  text-decoration: none;
+}
+
+button,
+input,
+select {
+  font: inherit;
+}
+
+/* HEADER */
+
+header {
+  background: #101a2b;
+  border-bottom: 1px solid var(--border);
+  padding: 18px 5%;
+}
+
+header h1 {
+  color: var(--accent);
+  margin: 0;
+}
+
+nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 22px;
+  margin-top: 12px;
+}
+
+nav a {
+  color: var(--text);
+  font-weight: 600;
+}
+
+nav a:hover {
+  color: var(--accent);
+}
+
+/* MAIN SECTIONS */
+
+section {
+  padding: 25px 5%;
+}
+
+section h2 {
+  color: var(--text);
+  margin-top: 0;
+}
+
+/* HERO */
+
+.hero {
+  background: linear-gradient(120deg, #12243a, #0b1120);
+  padding: 65px 5%;
+  text-align: center;
+}
+
+.hero h1 {
+  font-size: clamp(28px, 5vw, 46px);
+  margin-bottom: 12px;
+}
+
+.hero p {
+  color: var(--muted);
+  font-size: 17px;
+}
+
+/* CHANNEL SEARCH AND FILTERS */
+
+#search,
+#category-filter,
+#country-filter {
+  background: var(--card);
+  color: var(--text);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 13px 14px;
+  outline: none;
+  margin: 8px 8px 8px 0;
+}
+
+#search {
+  width: min(100%, 450px);
+}
+
+#search:focus,
+#category-filter:focus,
+#country-filter:focus {
+  border-color: var(--accent);
+}
+
+#search::placeholder {
+  color: #91a0b5;
+}
+
+#category-filter,
+#country-filter {
+  min-width: 190px;
+}
+
+/* CHANNEL GRID */
+
+.channel-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(155px, 1fr));
+  gap: 15px;
+  margin-top: 25px;
+}
+
+.channel-card {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  min-width: 0;
+  min-height: 125px;
+  padding: 15px 10px;
+  background: var(--card);
+  color: var(--text);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  text-align: center;
+  cursor: pointer;
+  transition: 0.2s ease;
+}
+
+.channel-card:hover {
+  background: #213650;
+  border-color: var(--accent);
+  transform: translateY(-3px);
+}
+
+.channel-logo {
+  width: 65px;
+  height: 48px;
+  object-fit: contain;
+  margin-bottom: 8px;
+}
+
+.channel-name {
+  color: var(--text);
+  font-size: 14px;
+  font-weight: 700;
+  margin: 4px 0;
+}
+
+.channel-category {
+  color: var(--accent);
+  font-size: 12px;
+  margin: 3px 0;
+}
+
+/* VIDEO PLAYER */
+
+.player-section {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 20px;
+  margin: 30px 5%;
+}
+
+.player-heading h2 {
+  color: var(--text);
+  margin-bottom: 5px;
+}
+
+#player-status {
+  color: var(--muted);
+  margin-top: 5px;
+}
+
+.video-container {
+  width: 100%;
+  max-width: 900px;
+  background: #000;
+  border-radius: 10px;
+  overflow: hidden;
+}
+
+#iptv-video {
+  display: block;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  background: #000;
+}
+
+.player-controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+  margin-top: 15px;
+}
+
+#stream-url {
+  flex: 1;
+  min-width: 220px;
+  padding: 13px;
+  color: var(--text);
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 7px;
+}
+
+/* BUTTONS */
+
+#play-stream,
+#stop-stream,
+#pagination button {
+  background: var(--accent);
+  color: #07131d;
+  border: none;
+  border-radius: 7px;
+  padding: 11px 17px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+#play-stream:hover,
+#stop-stream:hover,
+#pagination button:hover {
+  background: #12b98d;
+}
+
+#pagination button:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+/* PAGINATION */
+
+#pagination {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin: 30px 0;
+  color: var(--text);
+}
+
+/* FOOTBALL AND CRICKET */
+
+#football,
+#cricket {
+  padding: 35px 5%;
+  margin-top: 20px;
+}
+
+#football h2,
+#cricket h2 {
+  color: var(--accent);
+}
+
+/* FOOTER */
+
+footer {
+  background: #101a2b;
+  border-top: 1px solid var(--border);
+  padding: 25px 5%;
+  text-align: center;
+  color: var(--muted);
+}
+
+/* LOADING AND ERRORS */
+
+.loading-message,
+.error-message {
+  color: var(--muted);
+  padding: 20px 0;
+}
+
+/* MOBILE RESPONSIVE */
+
+@media (max-width: 600px) {
+  header {
+    padding: 15px 4%;
+  }
+
+  nav {
+    gap: 14px;
+  }
+
+  section {
+    padding: 20px 4%;
+  }
+
+  .channel-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+  }
+
+  .channel-card {
+    min-height: 115px;
+  }
+
+  .player-section {
+    margin: 20px 4%;
+    padding: 14px;
+  }
+
+  .player-controls {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  #stream-url {
+    width: 100%;
+    min-width: 0;
+  }
+
+  #play-stream,
+  #stop-stream {
+    width: 100%;
+  }
+}
